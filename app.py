@@ -146,11 +146,17 @@ class Tatkal(BaseHTTPRequestHandler):
                 avg_speed = int(found["dist"] / total_hours) if total_hours > 0 else 0
                 st2, st2_bg, st2_color, st2_msg = seat_status(found["no"])
                 days_diff = (jdate_obj.date() - now.date()).days
+                # FIX - Future train pe Seat Status bhi Next ki tarah —, koi dawa nahi
+                if days_diff > 0:
+                    st2 = ("❓ CHECK ON IRCTC", "#f1f3f4", "#5f6368", "Real seat status IRCTC pe check karo.")
+                    st2_bg = "#f1f3f4"
+                    st2_color = "#5f6368"
+                    st2_msg = "Real seat status IRCTC pe check karo."
                 if days_diff > 0:
                     status = f"🕐 NOT STARTED YET • Departs {found['dep']} on {jdate_show} from {found['from']} • Starts in {days_diff} day(s)"
                     pct = 0
                     cur_station = "—"
-                    nxt = f"{found['from']} (Departure)"
+                    nxt = "—"
                     cur_speed = 0
                     km_done = 0
                     km_left = found["dist"]
@@ -177,7 +183,7 @@ class Tatkal(BaseHTTPRequestHandler):
                         status = f"🕐 NOT STARTED YET • Departs {found['dep']} from {found['from']} • Starts in {(-elapsed)} min"
                         pct = 0
                         cur_station = "—"
-                        nxt = f"{found['from']} (Departure)"
+                        nxt = "—"
                         cur_speed = 0
                         km_done = 0
                         km_left = found["dist"]
