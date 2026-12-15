@@ -141,19 +141,15 @@ class Tatkal(BaseHTTPRequestHandler):
                 arr_m = parse_time(found["arr"])
                 if arr_m < dep_m:
                     arr_m += 1440
-                cur_m = now_min
-                if cur_m < dep_m and dep_m - cur_m < 720:
-                    cur_m = cur_m
-                elif cur_m < dep_m:
-                    cur_m = cur_m + 1440
                 total_travel = arr_m - dep_m
-                elapsed = cur_m - dep_m
                 total_hours = total_travel / 60
                 avg_speed = int(found["dist"] / total_hours) if total_hours > 0 else 0
                 st2, st2_bg, st2_color, st2_msg = seat_status(found["no"])
-                # SHORT ENGLISH - YAHI MAIN CHANGE HAI
-                if elapsed < 0:
-                    status = f"🕐 NOT STARTED YET • Departs {found['dep']} from {found['from']} • Starts in {(-elapsed)} min"
+                # DATE FIX - Journey Date ko check karo
+                days_diff = (jdate_obj.date() - now.date()).days
+                if days_diff > 0:
+                    # Kal / Future ki train - Abhi chali nahi
+                    status = f"🕐 NOT STARTED YET • Departs {found['dep']} on {jdate_show} from {found['from']} • Starts in {days_diff} day(s)"
                     pct = 0
                     cur_station = found["from"] + " (Source)"
                     nxt = found["stops"][1] if len(found["stops"])>1 else found["to"]
@@ -162,8 +158,9 @@ class Tatkal(BaseHTTPRequestHandler):
                     km_left = found["dist"]
                     speed_txt = "0 km/h"
                     speed_label = "Parked"
-                elif elapsed >= total_travel:
-                    status = f"✅ REACHED • Arrived {found['to']}"
+                elif days_diff < 0:
+                    # Peechli date ki train - Pahuch gayi
+                    status = f"✅ TRIP COMPLETED • Was on {jdate_show}"
                     pct = 100
                     cur_station = found["to"] + " (Destination)"
                     nxt = "Trip Done"
@@ -173,28 +170,56 @@ class Tatkal(BaseHTTPRequestHandler):
                     speed_txt = "0 km/h"
                     speed_label = "Arrived"
                 else:
-                    pct = int((elapsed / total_travel) * 100)
-                    idx = int((pct/100)*len(found["stops"]))
-                    if idx >= len(found["stops"]):
-                        idx = len(found["stops"])-1
-                    cur_station = found["stops"][idx]
-                    nxt = found["stops"][idx+1] if idx+1 < len(found["stops"]) else found["to"]
-                    late = "ON TIME ✅" if pct < 80 else "MAY BE LATE ⏳"
-                    status = f"🚆 RUNNING • {late} • Departed {found['dep']} from {found['from']}"
-                    km_done = int((pct/100)*found["dist"])
-                    km_left = found["dist"] - km_done
-                    variation = ((now_min % 10) - 5) * 2
-                    cur_speed = avg_speed + variation
-                    if cur_speed < 30:
-                        cur_speed = 30
-                    if cur_speed > 130:
-                        cur_speed = 130
-                    if "Shatabdi" in found["name"] or "Rajdhani" in found["name"]:
-                        cur_speed = cur_speed + 15
-                        if cur_speed > 140:
-                            cur_speed = 140
-                    speed_txt = f"{cur_speed} km/h"
-                    speed_label = "Speed"
+                    # Aaj ki train - Normal Live Logic
+                    cur_m = now_min
+                    if cur_m < dep_m and dep_m - cur_m < 720:
+                        cur_m = cur_m
+                    elif cur_m < dep_m:
+                        cur_m = cur_m + 1440
+                    elapsed = cur_m - dep_m
+                    if elapsed < 0:
+                        status = f"🕐 NOT STARTED YET • Departs {found['dep']} from {found['from']} • Starts in {(-elapsed)} min"
+                        pct = 0
+                        cur_station = found["from"] + " (Source)"
+                        nxt = found["stops"][1] if len(found["stops"])>1 else found["to"]
+                        cur_speed = 0
+                        km_done = 0
+                        km_left = found["dist"]
+                        speed_txt = "0 km/h"
+                        speed_label = "Parked"
+                    elif elapsed >= total_travel:
+                        status = f"✅ REACHED • Arrived {found['to']}"
+                        pct = 100
+                        cur_station = found["to"] + " (Destination)"
+                        nxt = "Trip Done"
+                        cur_speed = 0
+                        km_done = found["dist"]
+                        km_left = 0
+                        speed_txt = "0 km/h"
+                        speed_label = "Arrived"
+                    else:
+                        pct = int((elapsed / total_travel) * 100)
+                        idx = int((pct/100)*len(found["stops"]))
+                        if idx >= len(found["stops"]):
+                            idx = len(found["stops"])-1
+                        cur_station = found["stops"][idx]
+                        nxt = found["stops"][idx+1] if idx+1 < len(found["stops"]) else found["to"]
+                        late = "ON TIME ✅" if pct < 80 else "MAY BE LATE ⏳"
+                        status = f"🚆 RUNNING • {late} • Departed {found['dep']} from {found['from']}"
+                        km_done = int((pct/100)*found["dist"])
+                        km_left = found["dist"] - km_done
+                        variation = ((now_min % 10) - 5) * 2
+                        cur_speed = avg_speed + variation
+                        if cur_speed < 30:
+                            cur_speed = 30
+                        if cur_speed > 130:
+                            cur_speed = 130
+                        if "Shatabdi" in found["name"] or "Rajdhani" in found["name"]:
+                            cur_speed = cur_speed + 15
+                            if cur_speed > 140:
+                                cur_speed = 140
+                        speed_txt = f"{cur_speed} km/h"
+                        speed_label = "Speed"
                 run_box = f'<div style="background:linear-gradient(90deg,#e3f2fd,#f3e5f5);padding:16px;border-radius:14px;margin-top:10px;color:black;"><h3 style="margin:0;">{train_logo(found["name"])} LIVE - {found["no"]} {found["name"]}</h3><p style="font-size:13px;">📅 {jdate_show}</p><p style="font-size:13px;font-weight:bold;">{status}</p><div style="background:{st2_bg};color:{st2_color};padding:8px 10px;border-radius:10px;margin-bottom:8px;font-size:13px;"><b>{st2}</b><br><span style="font-size:12px;">{st2_msg}</span></div><div style="background:#ddd;height:12px;border-radius:10px;overflow:hidden;"><div style="background:linear-gradient(90deg,#1a73e8,#ff4081);width:{pct}%;height:100%;"></div></div><p style="font-size:13px;"><b>{pct}% Done</b> | {found["from"]} ➡️ {found["to"]}</p><div style="background:white;padding:12px;border-radius:12px;margin:10px 0;display:flex;justify-content:space-between;text-align:center;"><div><div style="font-size:22px;">🚀</div><b style="font-size:18px;">{speed_txt}</b><br><span style="font-size:11px;color:grey;">{speed_label}</span></div><div><div style="font-size:22px;">📍</div><b style="font-size:18px;">{km_done} KM</b><br><span style="font-size:11px;color:grey;">Covered</span></div><div><div style="font-size:22px;">🎯</div><b style="font-size:18px;">{km_left} KM</b><br><span style="font-size:11px;color:grey;">Left</span></div></div><p style="font-size:12px;color:grey;">Avg: {avg_speed} km/h | Max: 130 km/h</p><p style="font-size:14px;"><b>📍 Current:</b> {cur_station}<br><b>➡️ Next:</b> {nxt}</p><a href="https://www.irctc.co.in" target="_blank" style="background:linear-gradient(90deg,#1a73e8,#6a11cb);color:white;padding:10px 16px;border-radius:10px;text-decoration:none;display:block;text-align:center;margin-top:8px;font-weight:bold;">🎫 Book on IRCTC ➡️</a><p style="font-size:11px;color:grey;">⚠️ Smart Estimate - Based on Time Table. Auto updates every 30 sec.</p><a href="/?run={run_no}&jdate={jdate}" style="background:#1a73e8;color:white;padding:8px 14px;border-radius:8px;text-decoration:none;display:inline-block;">🔄 Refresh</a></div>'
             else:
                 run_box = f'<div style="background:#fff3cd;padding:12px;border-radius:12px;margin-top:10px;color:black;"><b>Train {run_no} not in list.</b><br><a href="https://runningstatus.in/train/{run_no}" target="_blank" style="background:#FF9800;color:white;padding:8px 14px;border-radius:8px;text-decoration:none;display:inline-block;margin-top:6px;">Check on NTES</a></div>'
