@@ -117,7 +117,6 @@ class Tatkal(BaseHTTPRequestHandler):
             p_cards = "<p>No passenger yet.</p>"
         t_cards = ""
         show = [t for t in TRAINS if frm.lower() in t["from"].lower() and to.lower() in t["to"].lower()] if (frm or to) else TRAINS[:8]
-        # LIST FIX - Future date pe CHECK ON IRCTC
         list_days_diff = (jdate_obj.date() - now.date()).days
         for t in show:
             st, st_bg, st_color, st_msg = seat_status(t["no"])
@@ -239,8 +238,11 @@ class Tatkal(BaseHTTPRequestHandler):
         home_style = "none" if run_no else "block"
         run_style = "block" if run_no else "none"
         pnr_style = "block" if pnr else "none"
+        # BOTTOM BAR ACTIVE COLOR
+        home_active = "#1a73e8" if home_style=="block" and pnr_style=="none" else ("#1a73e8" if run_no=="" and pnr=="" else "#888")
+        # Simple: Home active by default, others grey - JS will handle active
         footer = '''
-        <footer style="background:#0f172a;color:#cbd5e1;margin:20px -14px -14px -14px;padding:28px 20px 18px 20px;">
+        <footer style="background:#0f172a;color:#cbd5e1;margin:20px -14px 0 -14px;padding:28px 20px 18px 20px;">
         <div style="max-width:620px;margin:auto;">
         <div style="display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;">
         <div style="flex:1;min-width:160px;"><b style="color:white;font-size:15px;">🚆 Tatkal Helper PRO</b><p style="font-size:12px;line-height:1.6;margin:8px 0 0 0;">Fast & easy Tatkal booking helper. Not an official IRCTC app.</p></div>
@@ -253,12 +255,19 @@ class Tatkal(BaseHTTPRequestHandler):
         </div>
         </footer>
         '''
+        bottom_bar = f'''
+        <div style="position:fixed;bottom:0;left:0;right:0;background:{"#1e1e1e" if dark else "white"};box-shadow:0 -2px 15px rgba(0,0,0,0.15);display:flex;justify-content:space-around;padding:8px 0 10px 0;z-index:999;border-top:1px solid #eee;">
+        <div onclick="show('home')" style="text-align:center;cursor:pointer;flex:1;"><div style="font-size:22px;">🏠</div><div style="font-size:11px;font-weight:bold;color:{tc};">Home</div></div>
+        <div onclick="show('pnrsec')" style="text-align:center;cursor:pointer;flex:1;"><div style="font-size:22px;">🎫</div><div style="font-size:11px;font-weight:bold;color:{tc};">PNR</div></div>
+        <div onclick="show('faresec')" style="text-align:center;cursor:pointer;flex:1;"><div style="font-size:22px;">💰</div><div style="font-size:11px;font-weight:bold;color:{tc};">Fare</div></div>
+        <div onclick="show('runsec')" style="text-align:center;cursor:pointer;flex:1;"><div style="font-size:22px;">📍</div><div style="font-size:11px;font-weight:bold;color:{tc};">Live</div></div>
+        </div>
+        '''
         h = f'''<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tatkal Helper PRO - RD</title>
-        <style>body{{font-family:sans-serif;background:{bg};color:{tc};margin:0;padding:0;}} .wrap{{max-width:620px;margin:auto;padding:14px;}} .card{{background:{card_bg};padding:16px;border-radius:16px;margin-bottom:12px;box-shadow:0 4px 15px rgba(0,0,0,0.08);}} input,select{{padding:11px;width:95%;border-radius:10px;border:1px solid #ddd;margin-bottom:8px;font-size:14px;}} button{{background:linear-gradient(90deg,#1a73e8,#6a11cb);color:white;border:none;padding:11px 20px;border-radius:10px;font-weight:bold;}} .tab{{display:inline-block;padding:8px 14px;border-radius:20px;background:{card_bg};margin:3px;font-size:13px;cursor:pointer;}}</style>
-        <script>function copyP(){{var t=document.getElementById("copyTxt").innerText; navigator.clipboard.writeText(t); alert("✅ Copied!");}} setTimeout(function(){{location.reload();}}, 30000); function show(id){{document.querySelectorAll('.sec').forEach(e=>e.style.display='none'); document.getElementById(id).style.display='block';}}</script>
+        <style>body{{font-family:sans-serif;background:{bg};color:{tc};margin:0;padding:0;padding-bottom:70px;}} .wrap{{max-width:620px;margin:auto;padding:14px;}} .card{{background:{card_bg};padding:16px;border-radius:16px;margin-bottom:12px;box-shadow:0 4px 15px rgba(0,0,0,0.08);}} input,select{{padding:11px;width:95%;border-radius:10px;border:1px solid #ddd;margin-bottom:8px;font-size:14px;}} button{{background:linear-gradient(90deg,#1a73e8,#6a11cb);color:white;border:none;padding:11px 20px;border-radius:10px;font-weight:bold;}}</style>
+        <script>function copyP(){{var t=document.getElementById("copyTxt").innerText; navigator.clipboard.writeText(t); alert("✅ Copied!");}} setTimeout(function(){{location.reload();}}, 30000); function show(id){{document.querySelectorAll('.sec').forEach(e=>e.style.display='none'); document.getElementById(id).style.display='block'; window.scrollTo(0,0);}}</script>
         </head><body><div style="background:linear-gradient(90deg,#1a73e8,#6a11cb,#ff4081);color:white;padding:22px 15px;text-align:center;"><div style="display:flex;justify-content:space-between;max-width:620px;margin:auto;"><b>🚆 Tatkal PRO</b><a href="{dark_link}" style="color:white;text-decoration:none;">{dark_txt}</a></div><div style="background:white;width:64px;height:64px;border-radius:50%;margin:12px auto 0 auto;display:flex;align-items:center;justify-content:center;font-size:34px;">🚆</div><h1 style="margin:10px 0 5px;">Tatkal Helper PRO</h1><p style="margin:0;opacity:0.9;">by RD • Fast • Smart • Advance</p><div style="background:rgba(255,255,255,0.2);display:inline-block;padding:6px 14px;border-radius:20px;margin-top:10px;font-size:13px;">🕐 IST: {ist_show} • 📅 {ist_date_show}</div></div>
         <div class="wrap">
-        <div style="text-align:center;margin-bottom:10px;"><span class="tab" onclick="show('home')">🏠 Home</span><span class="tab" onclick="show('pnrsec')">🎫 PNR</span><span class="tab" onclick="show('faresec')">💰 Fare</span><span class="tab" onclick="show('runsec')">📍 Live</span></div>
         <div id="home" class="sec" style="display:{home_style};">
         <div style="background:linear-gradient(90deg,#fff3cd,#ffe0b2);color:black;padding:16px;border-radius:16px;text-align:center;margin-bottom:12px;"><h2 style="margin:0;">⏰ Tatkal Countdown</h2><p><b>📅 Journey:</b> {jdate_show}</p><p><b>🔵 AC Tatkal (10:00):</b> {fmt(ac_time)}</p><p><b>🟢 Sleeper Tatkal (11:00):</b> {fmt(sl_time)}</p></div>
         <div class="card"><h3>🚆 Train Search + 📅 Date</h3><form method="GET"><input name="from" placeholder="From? Ex: Bikaner" value="{frm}"><input name="to" placeholder="To? Ex: Jaipur" value="{to}"><label style="font-size:13px;">📅 Journey Date:</label><input type="date" name="jdate" value="{jdate}"><button>🔍 Search</button></form></div>
@@ -272,6 +281,7 @@ class Tatkal(BaseHTTPRequestHandler):
         <div class="card"><h3>✅ Tatkal Checklist</h3><p>☑️ Login at 9:55 ☑️ UPI Ready ☑️ Passengers Saved ☑️ Captcha Yourself ☑️ 10:00 AC / 11:00 Sleeper</p></div>
         </div>
         {footer}
+        {bottom_bar}
         </body></html>'''
         self.wfile.write(h.encode('utf-8'))
         return
