@@ -97,7 +97,6 @@ class Tatkal(BaseHTTPRequestHandler):
                 pnr_box = f'<div style="background:#e8f5e9;padding:14px;border-radius:12px;margin-top:10px;color:#2e7d32;"><b>✅ PNR {pnr} sahi hai</b><br><span style="font-size:13px;">Live status ke liye neeche dabao</span><br><a href="https://www.indianrail.gov.in/enquiry/PNR/PnrEnquiry.html" target="_blank" style="background:#34A853;color:white;padding:10px 16px;border-radius:10px;text-decoration:none;display:inline-block;margin-top:8px;">PNR Live Dekho ➡️</a></div>'
             else:
                 pnr_box = '<div style="background:#ffebee;padding:12px;border-radius:12px;margin-top:10px;color:red;"><b>❌ Galat PNR! 10 ank ka hota hai.</b></div>'
-        # IN-APP LIVE TRACKER - YAHI MAIN CHEEZ HAI
         run_box = ""
         if run_no:
             found = None
@@ -129,8 +128,6 @@ class Tatkal(BaseHTTPRequestHandler):
                     nxt = "Yatra khatam"
                 else:
                     pct = int((elapsed / total_travel) * 100)
-                    km_done = int((pct/100)*found["dist"])
-                    # Approx station
                     idx = int((pct/100)*len(found["stops"]))
                     if idx >= len(found["stops"]):
                         idx = len(found["stops"])-1
@@ -146,22 +143,25 @@ class Tatkal(BaseHTTPRequestHandler):
         tc = "white" if dark else "black"
         dark_link = "/" if dark else "/?dark=1"
         dark_txt = "☀️ Light Mode" if dark else "🌙 Dark Mode"
+        home_style = "none" if run_no else "block"
+        run_style = "block" if run_no else "none"
+        pnr_style = "block" if pnr else "none"
         h = f'''<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tatkal Helper PRO - RD</title>
         <style>body{{font-family:sans-serif;background:{bg};color:{tc};margin:0;padding:0;}} .wrap{{max-width:620px;margin:auto;padding:14px;}} .card{{background:{card_bg};padding:16px;border-radius:16px;margin-bottom:12px;box-shadow:0 4px 15px rgba(0,0,0,0.08);}} input,select{{padding:11px;width:95%;border-radius:10px;border:1px solid #ddd;margin-bottom:8px;font-size:14px;}} button{{background:linear-gradient(90deg,#1a73e8,#6a11cb);color:white;border:none;padding:11px 20px;border-radius:10px;font-weight:bold;}} .tab{{display:inline-block;padding:8px 14px;border-radius:20px;background:{card_bg};margin:3px;font-size:13px;cursor:pointer;}}</style>
         <script>function copyP(){{var t=document.getElementById("copyTxt").innerText; navigator.clipboard.writeText(t); alert("✅ Copy ho gaya!");}} setTimeout(function(){{location.reload();}}, 30000); function show(id){{document.querySelectorAll('.sec').forEach(e=>e.style.display='none'); document.getElementById(id).style.display='block';}}</script>
         </head><body><div style="background:linear-gradient(90deg,#1a73e8,#6a11cb,#ff4081);color:white;padding:22px 15px;text-align:center;"><div style="display:flex;justify-content:space-between;max-width:620px;margin:auto;"><b>🚄 Tatkal PRO</b><a href="{dark_link}" style="color:white;text-decoration:none;">{dark_txt}</a></div><h1 style="margin:10px 0 5px;">Tatkal Helper PRO</h1><p style="margin:0;opacity:0.9;">by RD • Fast • Smart • Advance</p></div>
         <div class="wrap">
         <div style="text-align:center;margin-bottom:10px;"><span class="tab" onclick="show('home')">🏠 Home</span><span class="tab" onclick="show('pnrsec')">🎫 PNR</span><span class="tab" onclick="show('faresec')">💰 Fare</span><span class="tab" onclick="show('runsec')">📍 Live - Isi App Me</span></div>
-        <div id="home" class="sec">
+        <div id="home" class="sec" style="display:{home_style};">
         <div style="background:linear-gradient(90deg,#fff3cd,#ffe0b2);color:black;padding:16px;border-radius:16px;text-align:center;margin-bottom:12px;"><h2 style="margin:0;">⏰ Tatkal Countdown</h2><p><b>🔵 AC Tatkal (10:00):</b> {fmt(ac_time)}</p><p><b>🟢 Sleeper Tatkal (11:00):</b> {fmt(sl_time)}</p></div>
         <div class="card"><h3>🚆 Train Search</h3><form method="GET"><input name="from" placeholder="Kaha se? Ex: Bikaner" value="{frm}"><input name="to" placeholder="Kaha tak? Ex: Jaipur" value="{to}"><button>🔍 Search Karo</button></form></div>
         <div>{t_cards}</div>
         <div class="card"><h3>👤 Passenger Add Karo</h3><form method="POST" action="/add"><input name="name" placeholder="Pura Naam" required><input name="age" placeholder="Age" type="number" required><select name="gender"><option>Male</option><option>Female</option><option>Other</option></select><select name="berth"><option>Lower</option><option>Middle</option><option>Upper</option><option>Side Lower</option><option>Side Upper</option><option>No Preference</option></select><button>➕ Add Passenger</button></form></div>
         <div class="card"><h3>📋 Saved Passengers ({len(ps)})</h3><div id="copyTxt" style="display:none;">{copy_text}</div>{p_cards}<button onclick="copyP()" style="background:linear-gradient(90deg,#34A853,#00b894);">📋 Sab Copy Karo</button></div>
         </div>
-        <div id="pnrsec" class="sec" style="display:none;"><div class="card"><h3>🎫 PNR Status</h3><form method="GET"><input name="pnr" placeholder="10 ank ka PNR" value="{pnr}" maxlength="10"><button style="background:#FF9800;">PNR Check Karo</button></form>{pnr_box}</div></div>
+        <div id="pnrsec" class="sec" style="display:{pnr_style};"><div class="card"><h3>🎫 PNR Status</h3><form method="GET"><input name="pnr" placeholder="10 ank ka PNR" value="{pnr}" maxlength="10"><button style="background:#FF9800;">PNR Check Karo</button></form>{pnr_box}</div></div>
         <div id="faresec" class="sec" style="display:none;"><div class="card"><h3>💰 Tatkal Fare Calculator</h3><form method="GET"><input name="dist" placeholder="Distance KM - Ex: 340" value="{dist}"><select name="cls"><option value="SL" {"selected" if cls=="SL" else ""}>Sleeper (SL)</option><option value="3A" {"selected" if cls=="3A" else ""}>3AC (3A)</option><option value="2A" {"selected" if cls=="2A" else ""}>2AC (2A)</option><option value="1A" {"selected" if cls=="1A" else ""}>1AC (1A)</option><option value="CC" {"selected" if cls=="CC" else ""}>Chair Car (CC)</option><option value="EC" {"selected" if cls=="EC" else ""}>Executive (EC)</option></select><button>💰 Fare Nikalo</button></form><div style="background:#e8f5e9;padding:14px;border-radius:12px;margin-top:10px;color:#2e7d32;"><b>Distance:</b> {d_int} KM | <b>Class:</b> {cls}<br><b>Base:</b> ₹{base} + <b>Tatkal:</b> ₹{tatkal_charge} + <b>GST:</b> ₹40<br><h3 style="margin:5px 0 0;">Total: ₹{total_fare} (Approx)</h3></div></div></div>
-        <div id="runsec" class="sec" style="display:none;"><div class="card"><h3>📍 Live Running Status - Isi App Me!</h3><p style="font-size:13px;">Train No dalo, isi app me dikhega train kaha hai!</p><form method="GET"><input name="run" placeholder="Train No - Ex: 14708" value="{run_no}"><button style="background:#FF9800;">📍 Live Dekho - Isi App Me</button></form>{run_box}<p style="font-size:12px;color:grey;">Jaise: 14708, 12015, 12953 try karo</p></div></div>
+        <div id="runsec" class="sec" style="display:{run_style};"><div class="card"><h3>📍 Live Running Status - Isi App Me!</h3><p style="font-size:13px;">Train No dalo, isi app me dikhega train kaha hai!</p><form method="GET"><input name="run" placeholder="Train No - Ex: 14708" value="{run_no}"><button style="background:#FF9800;">📍 Live Dekho - Isi App Me</button></form>{run_box}<p style="font-size:12px;color:grey;">Jaise: 14708, 12015, 12953 try karo</p></div></div>
         <div class="card"><h3>✅ Tatkal PRO Checklist</h3><p>☑️ 9:55 pe IRCTC Login ☑️ UPI Ready ☑️ Passenger Save ☑️ Captcha Khud Bharo ☑️ 10:00 AC / 11:00 Sleeper</p></div>
         </div></body></html>'''
         self.wfile.write(h.encode('utf-8'))
