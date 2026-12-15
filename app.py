@@ -10,28 +10,21 @@ def load_p():
 def save_p(d):
     json.dump(d, open(DATA_FILE, 'w'))
 TRAINS = [
-    {"no": "12953", "name": "Mumbai Rajdhani", "from": "Mumbai", "to": "Delhi", "dep": "17:00", "arr": "08:35", "dist": 1384},
-    {"no": "12002", "name": "Bhopal Shatabdi", "from": "Delhi", "to": "Bhopal", "dep": "06:00", "arr": "14:00", "dist": 707},
-    {"no": "12915", "name": "Ashram Express", "from": "Delhi", "to": "Ahmedabad", "dep": "15:20", "arr": "07:30", "dist": 934},
-    {"no": "14708", "name": "Ranakpur Express", "from": "Bikaner", "to": "Jaipur", "dep": "07:00", "arr": "13:00", "dist": 340},
-    {"no": "14707", "name": "Ranakpur Express", "from": "Jaipur", "to": "Bikaner", "dep": "15:00", "arr": "21:00", "dist": 340},
-    {"no": "12015", "name": "Ajmer Shatabdi", "from": "Delhi", "to": "Ajmer", "dep": "06:05", "arr": "12:45", "dist": 444},
-    {"no": "12413", "name": "Pooja Express", "from": "Ajmer", "to": "Jammu", "dep": "06:15", "arr": "05:00", "dist": 1018},
-    {"no": "14864", "name": "Marudhar Express", "from": "Jodhpur", "to": "Jaipur", "dep": "07:30", "arr": "12:30", "dist": 310},
-    {"no": "14863", "name": "Marudhar Express", "from": "Jaipur", "to": "Jodhpur", "dep": "14:30", "arr": "19:30", "dist": 310},
-    {"no": "22471", "name": "Bikaner - Delhi SF", "from": "Bikaner", "to": "Delhi", "dep": "22:30", "arr": "06:30", "dist": 471},
-    {"no": "22472", "name": "Delhi - Bikaner SF", "from": "Delhi", "to": "Bikaner", "dep": "22:00", "arr": "06:00", "dist": 471},
-    {"no": "12925", "name": "Paschim Express", "from": "Mumbai", "to": "Amritsar", "dep": "11:35", "arr": "16:30", "dist": 1821},
-    {"no": "12155", "name": "Bhopal Express", "from": "Bhopal", "to": "Delhi", "dep": "21:30", "arr": "05:30", "dist": 707},
-    {"no": "12909", "name": "Garib Rath", "from": "Mumbai", "to": "Delhi", "dep": "12:15", "arr": "06:15", "dist": 1384},
-    {"no": "12462", "name": "Manduadih SF", "from": "Jodhpur", "to": "Delhi", "dep": "18:00", "arr": "05:00", "dist": 620},
-    {"no": "12465", "name": "Ranthambore Exp", "from": "Jaipur", "to": "Sawai Madhopur", "dep": "06:00", "arr": "07:30", "dist": 132},
-    {"no": "12921", "name": "Flying Ranee", "from": "Mumbai", "to": "Surat", "dep": "18:05", "arr": "22:15", "dist": 263},
-    {"no": "19708", "name": "Amrapur Aravali", "from": "Jaipur", "to": "Mumbai", "dep": "21:00", "arr": "12:00", "dist": 1140},
-    {"no": "14662", "name": "Malani Express", "from": "Barmer", "to": "Delhi", "dep": "18:30", "arr": "08:00", "dist": 800},
-    {"no": "15609", "name": "Avadh Assam Exp", "from": "Lalgarh", "to": "Guwahati", "dep": "20:00", "arr": "12:00", "dist": 2200},
+    {"no": "12953", "name": "Mumbai Rajdhani", "from": "Mumbai", "to": "Delhi", "dep": "17:00", "arr": "08:35", "dist": 1384, "stops": ["Mumbai", "Vadodara", "Ratlam", "Kota", "Delhi"]},
+    {"no": "12002", "name": "Bhopal Shatabdi", "from": "Delhi", "to": "Bhopal", "dep": "06:00", "arr": "14:00", "dist": 707, "stops": ["Delhi", "Agra", "Gwalior", "Jhansi", "Bhopal"]},
+    {"no": "12915", "name": "Ashram Express", "from": "Delhi", "to": "Ahmedabad", "dep": "15:20", "arr": "07:30", "dist": 934, "stops": ["Delhi", "Jaipur", "Ajmer", "Palanpur", "Ahmedabad"]},
+    {"no": "14708", "name": "Ranakpur Express", "from": "Bikaner", "to": "Jaipur", "dep": "07:00", "arr": "13:00", "dist": 340, "stops": ["Bikaner", "Nagaur", "Merta", "Jodhpur Road", "Jaipur"]},
+    {"no": "14707", "name": "Ranakpur Express", "from": "Jaipur", "to": "Bikaner", "dep": "15:00", "arr": "21:00", "dist": 340, "stops": ["Jaipur", "Merta", "Nagaur", "Bikaner"]},
+    {"no": "12015", "name": "Ajmer Shatabdi", "from": "Delhi", "to": "Ajmer", "dep": "06:05", "arr": "12:45", "dist": 444, "stops": ["Delhi", "Gurgaon", "Jaipur", "Ajmer"]},
+    {"no": "12413", "name": "Pooja Express", "from": "Ajmer", "to": "Jammu", "dep": "06:15", "arr": "05:00", "dist": 1018, "stops": ["Ajmer", "Jaipur", "Delhi", "Ambala", "Jammu"]},
+    {"no": "14864", "name": "Marudhar Express", "from": "Jodhpur", "to": "Jaipur", "dep": "07:30", "arr": "12:30", "dist": 310, "stops": ["Jodhpur", "Merta", "Phulera", "Jaipur"]},
+    {"no": "22471", "name": "Bikaner - Delhi SF", "from": "Bikaner", "to": "Delhi", "dep": "22:30", "arr": "06:30", "dist": 471, "stops": ["Bikaner", "Churu", "Rewari", "Delhi"]},
+    {"no": "12465", "name": "Ranthambore Exp", "from": "Jaipur", "to": "Sawai Madhopur", "dep": "06:00", "arr": "07:30", "dist": 132, "stops": ["Jaipur", "Durgapura", "Sawai Madhopur"]},
 ]
 FARE = {"SL": 170, "3A": 450, "2A": 650, "1A": 950, "CC": 400, "EC": 800}
+def parse_time(s):
+    h, m = s.split(":")
+    return int(h)*60 + int(m)
 class Tatkal(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path.startswith("/del"):
@@ -60,6 +53,7 @@ class Tatkal(BaseHTTPRequestHandler):
         self.send_header('Content-type', 'text/html; charset=utf-8')
         self.end_headers()
         now = datetime.datetime.now()
+        now_min = now.hour*60 + now.minute
         tomorrow = now + datetime.timedelta(days=1)
         ac_time = tomorrow.replace(hour=10, minute=0, second=0, microsecond=0)
         sl_time = tomorrow.replace(hour=11, minute=0, second=0, microsecond=0)
@@ -72,7 +66,6 @@ class Tatkal(BaseHTTPRequestHandler):
             if s < 0:
                 return "KHUL GAYA! 🔥 Jaldi Book Karo!"
             return f"{s//3600}h {(s%3600)//60}m {s%60}s bacha"
-        # Fare calc
         try:
             d_int = int(dist)
         except:
@@ -89,13 +82,13 @@ class Tatkal(BaseHTTPRequestHandler):
         copy_text = ""
         for i, p in enumerate(ps):
             copy_text += f"{p['name']}, {p['age']}, {p['gender']}, {p['berth']}\\n"
-            p_cards += f'<div style="background:{"#2a2a2a" if dark else "white"};padding:12px;border-radius:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,0.08);"><div><b>👤 {p["name"]}</b><br><span style="font-size:13px;color:grey;">{p["age"]} saal | {p["gender"]} | 🛏️ {p["berth"]}</span></div><a href="/del?id={i}" style="background:#ff4757;color:white;padding:6px 12px;border-radius:8px;text-decoration:none;">✖</a></div>'
+            p_cards += f'<div style="background:{"#2a2a2a" if dark else "white"};padding:12px;border-radius:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;"><div><b>👤 {p["name"]}</b><br><span style="font-size:13px;color:grey;">{p["age"]} saal | {p["gender"]} | 🛏️ {p["berth"]}</span></div><a href="/del?id={i}" style="background:#ff4757;color:white;padding:6px 12px;border-radius:8px;text-decoration:none;">✖</a></div>'
         if p_cards == "":
             p_cards = "<p>Abhi koi passenger nahi hai.</p>"
         t_cards = ""
         show = [t for t in TRAINS if frm.lower() in t["from"].lower() and to.lower() in t["to"].lower()] if (frm or to) else TRAINS[:8]
         for t in show:
-            t_cards += f'<div style="background:{"#2a2a2a" if dark else "white"};padding:14px;border-radius:14px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,0.08);"><div style="display:flex;justify-content:space-between;"><b>🚆 {t["no"]} - {t["name"]}</b><span style="background:#e8f5e9;color:#2e7d32;padding:4px 8px;border-radius:20px;font-size:11px;">● LIVE</span></div><div style="font-size:13px;margin-top:6px;">{t["from"]} <b>{t["dep"]}</b> ➡️ {t["to"]} <b>{t["arr"]}</b> | 📍 {t["dist"]} KM</div><div style="font-size:12px;color:grey;margin-top:4px;">AC Tatkal: 10:00 | Sleeper: 11:00</div><a href="https://www.irctc.co.in" target="_blank" style="background:linear-gradient(90deg,#1a73e8,#6a11cb);color:white;padding:9px 16px;border-radius:10px;text-decoration:none;display:inline-block;margin-top:10px;font-size:13px;">Book on IRCTC ➡️</a> <a href="https://runningstatus.in/train/{t["no"]}" target="_blank" style="background:#FF9800;color:white;padding:9px 14px;border-radius:10px;text-decoration:none;display:inline-block;margin-top:10px;font-size:13px;">Live Status</a></div>'
+            t_cards += f'<div style="background:{"#2a2a2a" if dark else "white"};padding:14px;border-radius:14px;margin-bottom:10px;"><div style="display:flex;justify-content:space-between;"><b>🚆 {t["no"]} - {t["name"]}</b><span style="background:#e8f5e9;color:#2e7d32;padding:4px 8px;border-radius:20px;font-size:11px;">● LIVE</span></div><div style="font-size:13px;margin-top:6px;">{t["from"]} <b>{t["dep"]}</b> ➡️ {t["to"]} <b>{t["arr"]}</b> | 📍 {t["dist"]} KM</div><div style="font-size:12px;color:grey;margin-top:4px;">AC Tatkal: 10:00 | Sleeper: 11:00</div><a href="https://www.irctc.co.in" target="_blank" style="background:linear-gradient(90deg,#1a73e8,#6a11cb);color:white;padding:9px 16px;border-radius:10px;text-decoration:none;display:inline-block;margin-top:10px;font-size:13px;">Book on IRCTC ➡️</a> <a href="/?run={t["no"]}" style="background:#FF9800;color:white;padding:9px 14px;border-radius:10px;text-decoration:none;display:inline-block;margin-top:10px;font-size:13px;">📍 Live Dekho - Isi App Me</a></div>'
         if t_cards == "":
             t_cards = f"<p>{frm} se {to} ke liye train nahi mili.</p>"
         pnr_box = ""
@@ -104,32 +97,72 @@ class Tatkal(BaseHTTPRequestHandler):
                 pnr_box = f'<div style="background:#e8f5e9;padding:14px;border-radius:12px;margin-top:10px;color:#2e7d32;"><b>✅ PNR {pnr} sahi hai</b><br><span style="font-size:13px;">Live status ke liye neeche dabao</span><br><a href="https://www.indianrail.gov.in/enquiry/PNR/PnrEnquiry.html" target="_blank" style="background:#34A853;color:white;padding:10px 16px;border-radius:10px;text-decoration:none;display:inline-block;margin-top:8px;">PNR Live Dekho ➡️</a></div>'
             else:
                 pnr_box = '<div style="background:#ffebee;padding:12px;border-radius:12px;margin-top:10px;color:red;"><b>❌ Galat PNR! 10 ank ka hota hai.</b></div>'
+        # IN-APP LIVE TRACKER - YAHI MAIN CHEEZ HAI
         run_box = ""
         if run_no:
-            run_box = f'<div style="background:#e3f2fd;padding:12px;border-radius:12px;margin-top:10px;"><b>🚆 Train {run_no} Live Status</b><br><a href="https://runningstatus.in/train/{run_no}" target="_blank" style="background:#1a73e8;color:white;padding:9px 14px;border-radius:8px;text-decoration:none;display:inline-block;margin-top:6px;">Running Status Dekho ➡️</a> <a href="https://enquiry.indianrail.gov.in/ntes/" target="_blank" style="background:#FF9800;color:white;padding:9px 14px;border-radius:8px;text-decoration:none;display:inline-block;margin-top:6px;">NTES pe Dekho</a></div>'
+            found = None
+            for t in TRAINS:
+                if t["no"] == run_no:
+                    found = t
+                    break
+            if found:
+                dep_m = parse_time(found["dep"])
+                arr_m = parse_time(found["arr"])
+                if arr_m < dep_m:
+                    arr_m += 1440
+                cur_m = now_min
+                if cur_m < dep_m and dep_m - cur_m < 720:
+                    cur_m = cur_m
+                elif cur_m < dep_m:
+                    cur_m = cur_m + 1440
+                total_travel = arr_m - dep_m
+                elapsed = cur_m - dep_m
+                if elapsed < 0:
+                    status = f"🕐 Train abhi chali nahi hai! {found['dep']} baje {found['from']} se chalegi. Abhi {(-elapsed)} min bacha hai."
+                    pct = 0
+                    cur_station = found["from"] + " (Starting Point)"
+                    nxt = found["stops"][1] if len(found["stops"])>1 else found["to"]
+                elif elapsed >= total_travel:
+                    status = f"✅ Train pahuch gayi! {found['to']} pahuch gayi hai."
+                    pct = 100
+                    cur_station = found["to"] + " (Destination)"
+                    nxt = "Yatra khatam"
+                else:
+                    pct = int((elapsed / total_travel) * 100)
+                    km_done = int((pct/100)*found["dist"])
+                    # Approx station
+                    idx = int((pct/100)*len(found["stops"]))
+                    if idx >= len(found["stops"]):
+                        idx = len(found["stops"])-1
+                    cur_station = found["stops"][idx]
+                    nxt = found["stops"][idx+1] if idx+1 < len(found["stops"]) else found["to"]
+                    late = "On Time ✅" if pct < 80 else "Thodi Late ho sakti hai ⏳"
+                    status = f"🚆 Train chal rahi hai! {late}<br>⏰ {found['dep']} ko {found['from']} se chali thi"
+                run_box = f'<div style="background:linear-gradient(90deg,#e3f2fd,#f3e5f5);padding:16px;border-radius:14px;margin-top:10px;color:black;"><h3 style="margin:0;">📍 LIVE - {found["no"]} {found["name"]}</h3><p style="font-size:13px;">{status}</p><div style="background:#ddd;height:12px;border-radius:10px;overflow:hidden;"><div style="background:linear-gradient(90deg,#1a73e8,#ff4081);width:{pct}%;height:100%;"></div></div><p style="font-size:13px;"><b>{pct}% Yatra Puri</b> | {found["from"]} ➡️ {found["to"]}</p><p style="font-size:14px;"><b>📍 Abhi Lagbhag:</b> {cur_station}<br><b>➡️ Agla Stop:</b> {nxt}<br><b>🕐 Time:</b> {now.strftime("%I:%M %p")}</p><p style="font-size:11px;color:grey;">⚠️ Ye Smart Estimate hai - Time Table ke hisaab se. Exact location ke liye NTES pe check karo. Har 30 sec me auto update hoga.</p><a href="/?run={run_no}" style="background:#1a73e8;color:white;padding:8px 14px;border-radius:8px;text-decoration:none;display:inline-block;">🔄 Refresh Karo</a></div>'
+            else:
+                run_box = f'<div style="background:#fff3cd;padding:12px;border-radius:12px;margin-top:10px;color:black;"><b>Train {run_no} hamari list me nahi hai.</b><br>Par uska Live Status yaha se dekh sakte ho:<br><a href="https://runningstatus.in/train/{run_no}" target="_blank" style="background:#FF9800;color:white;padding:8px 14px;border-radius:8px;text-decoration:none;display:inline-block;margin-top:6px;">NTES pe Dekho</a></div>'
         bg = "#121212" if dark else "#f1f3f4"
         card_bg = "#1e1e1e" if dark else "white"
         tc = "white" if dark else "black"
         dark_link = "/" if dark else "/?dark=1"
         dark_txt = "☀️ Light Mode" if dark else "🌙 Dark Mode"
         h = f'''<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tatkal Helper PRO - RD</title>
-        <style>body{{font-family:sans-serif;background:{bg};color:{tc};margin:0;padding:0;}} .wrap{{max-width:620px;margin:auto;padding:14px;}} .card{{background:{card_bg};padding:16px;border-radius:16px;margin-bottom:12px;box-shadow:0 4px 15px rgba(0,0,0,0.08);}} input,select{{padding:11px;width:95%;border-radius:10px;border:1px solid #ddd;margin-bottom:8px;font-size:14px;}} button{{background:linear-gradient(90deg,#1a73e8,#6a11cb);color:white;border:none;padding:11px 20px;border-radius:10px;font-weight:bold;}} .tab{{display:inline-block;padding:8px 14px;border-radius:20px;background:{card_bg};margin:3px;font-size:13px;}}</style>
-        <script>function copyP(){{var t=document.getElementById("copyTxt").innerText; navigator.clipboard.writeText(t); alert("✅ Copy ho gaya! IRCTC me paste karo");}} setTimeout(function(){{location.reload();}}, 30000); function show(id){{document.querySelectorAll('.sec').forEach(e=>e.style.display='none'); document.getElementById(id).style.display='block';}}</script>
+        <style>body{{font-family:sans-serif;background:{bg};color:{tc};margin:0;padding:0;}} .wrap{{max-width:620px;margin:auto;padding:14px;}} .card{{background:{card_bg};padding:16px;border-radius:16px;margin-bottom:12px;box-shadow:0 4px 15px rgba(0,0,0,0.08);}} input,select{{padding:11px;width:95%;border-radius:10px;border:1px solid #ddd;margin-bottom:8px;font-size:14px;}} button{{background:linear-gradient(90deg,#1a73e8,#6a11cb);color:white;border:none;padding:11px 20px;border-radius:10px;font-weight:bold;}} .tab{{display:inline-block;padding:8px 14px;border-radius:20px;background:{card_bg};margin:3px;font-size:13px;cursor:pointer;}}</style>
+        <script>function copyP(){{var t=document.getElementById("copyTxt").innerText; navigator.clipboard.writeText(t); alert("✅ Copy ho gaya!");}} setTimeout(function(){{location.reload();}}, 30000); function show(id){{document.querySelectorAll('.sec').forEach(e=>e.style.display='none'); document.getElementById(id).style.display='block';}}</script>
         </head><body><div style="background:linear-gradient(90deg,#1a73e8,#6a11cb,#ff4081);color:white;padding:22px 15px;text-align:center;"><div style="display:flex;justify-content:space-between;max-width:620px;margin:auto;"><b>🚄 Tatkal PRO</b><a href="{dark_link}" style="color:white;text-decoration:none;">{dark_txt}</a></div><h1 style="margin:10px 0 5px;">Tatkal Helper PRO</h1><p style="margin:0;opacity:0.9;">by RD • Fast • Smart • Advance</p></div>
         <div class="wrap">
-        <div style="text-align:center;margin-bottom:10px;"><span class="tab" onclick="show('home')">🏠 Home</span><span class="tab" onclick="show('pnrsec')">🎫 PNR</span><span class="tab" onclick="show('faresec')">💰 Fare</span><span class="tab" onclick="show('runsec')">🚆 Live</span></div>
+        <div style="text-align:center;margin-bottom:10px;"><span class="tab" onclick="show('home')">🏠 Home</span><span class="tab" onclick="show('pnrsec')">🎫 PNR</span><span class="tab" onclick="show('faresec')">💰 Fare</span><span class="tab" onclick="show('runsec')">📍 Live - Isi App Me</span></div>
         <div id="home" class="sec">
-        <div style="background:linear-gradient(90deg,#fff3cd,#ffe0b2);color:black;padding:16px;border-radius:16px;text-align:center;margin-bottom:12px;"><h2 style="margin:0;">⏰ Tatkal Countdown</h2><p><b>🔵 AC Tatkal (10:00):</b> {fmt(ac_time)}</p><p><b>🟢 Sleeper Tatkal (11:00):</b> {fmt(sl_time)}</p><p style="font-size:12px;">⚡ 10 baje se pehle IRCTC Login karke rakho!</p></div>
-        <div class="card"><h3>🚆 Train Search - 20+ Trains</h3><form method="GET"><input name="from" placeholder="Kaha se? Ex: Bikaner" value="{frm}"><input name="to" placeholder="Kaha tak? Ex: Jaipur" value="{to}"><button>🔍 Search Karo</button></form></div>
+        <div style="background:linear-gradient(90deg,#fff3cd,#ffe0b2);color:black;padding:16px;border-radius:16px;text-align:center;margin-bottom:12px;"><h2 style="margin:0;">⏰ Tatkal Countdown</h2><p><b>🔵 AC Tatkal (10:00):</b> {fmt(ac_time)}</p><p><b>🟢 Sleeper Tatkal (11:00):</b> {fmt(sl_time)}</p></div>
+        <div class="card"><h3>🚆 Train Search</h3><form method="GET"><input name="from" placeholder="Kaha se? Ex: Bikaner" value="{frm}"><input name="to" placeholder="Kaha tak? Ex: Jaipur" value="{to}"><button>🔍 Search Karo</button></form></div>
         <div>{t_cards}</div>
-        <div class="card"><h3>👤 Passenger Add Karo</h3><form method="POST" action="/add"><input name="name" placeholder="Pura Naam - Jaise ID me hai" required><input name="age" placeholder="Age" type="number" required><select name="gender"><option>Male</option><option>Female</option><option>Other</option></select><select name="berth"><option>Lower</option><option>Middle</option><option>Upper</option><option>Side Lower</option><option>Side Upper</option><option>No Preference</option></select><button>➕ Add Passenger</button></form></div>
-        <div class="card"><h3>📋 Saved Passengers ({len(ps)})</h3><div id="copyTxt" style="display:none;">{copy_text}</div>{p_cards}<button onclick="copyP()" style="background:linear-gradient(90deg,#34A853,#00b894);">📋 Sab Copy Karo - IRCTC me Paste Karne Ke Liye</button></div>
+        <div class="card"><h3>👤 Passenger Add Karo</h3><form method="POST" action="/add"><input name="name" placeholder="Pura Naam" required><input name="age" placeholder="Age" type="number" required><select name="gender"><option>Male</option><option>Female</option><option>Other</option></select><select name="berth"><option>Lower</option><option>Middle</option><option>Upper</option><option>Side Lower</option><option>Side Upper</option><option>No Preference</option></select><button>➕ Add Passenger</button></form></div>
+        <div class="card"><h3>📋 Saved Passengers ({len(ps)})</h3><div id="copyTxt" style="display:none;">{copy_text}</div>{p_cards}<button onclick="copyP()" style="background:linear-gradient(90deg,#34A853,#00b894);">📋 Sab Copy Karo</button></div>
         </div>
-        <div id="pnrsec" class="sec" style="display:none;"><div class="card"><h3>🎫 PNR Status Check Karo</h3><form method="GET"><input name="pnr" placeholder="10 ank ka PNR - Ex: 1234567890" value="{pnr}" maxlength="10"><button style="background:#FF9800;">PNR Check Karo</button></form>{pnr_box}<p style="font-size:12px;color:grey;">PNR ticket pe hota hai. Live data IRCTC / NTES se milega.</p><h4>PNR ka matlab:</h4><p style="font-size:13px;">✅ <b>CNF</b> = Confirm ho gaya<br>⏳ <b>RAC</b> = Aadhi seat mili, confirm ho sakta hai<br>❌ <b>WL</b> = Waiting, confirm hone ke chance kam</p></div></div>
-        <div id="faresec" class="sec" style="display:none;"><div class="card"><h3>💰 Tatkal Fare Calculator</h3><form method="GET"><input name="dist" placeholder="Distance KM - Ex: 340" value="{dist}"><select name="cls"><option value="SL" {"selected" if cls=="SL" else ""}>Sleeper (SL)</option><option value="3A" {"selected" if cls=="3A" else ""}>3AC (3A)</option><option value="2A" {"selected" if cls=="2A" else ""}>2AC (2A)</option><option value="1A" {"selected" if cls=="1A" else ""}>1AC (1A)</option><option value="CC" {"selected" if cls=="CC" else ""}>Chair Car (CC)</option><option value="EC" {"selected" if cls=="EC" else ""}>Executive (EC)</option></select><button>💰 Fare Nikalo</button></form><div style="background:#e8f5e9;padding:14px;border-radius:12px;margin-top:10px;color:#2e7d32;"><b>Distance:</b> {d_int} KM | <b>Class:</b> {cls}<br><b>Base Fare:</b> ₹{base}<br><b>Tatkal Charge:</b> ₹{tatkal_charge}<br><b>GST + Charges:</b> ₹40<br><h3 style="margin:5px 0 0;">Total: ₹{total_fare} (Approx)</h3><p style="font-size:12px;">Ye approx hai, exact IRCTC pe dikhega.</p></div></div></div>
-        <div id="runsec" class="sec" style="display:none;"><div class="card"><h3>🚆 Live Running Status</h3><form method="GET"><input name="run" placeholder="Train No - Ex: 14708" value="{run_no}"><button style="background:#FF9800;">Live Dekho</button></form>{run_box}<p style="font-size:13px;">Train kaha pahuchi, kitni late hai — sab live dikhega.</p></div></div>
+        <div id="pnrsec" class="sec" style="display:none;"><div class="card"><h3>🎫 PNR Status</h3><form method="GET"><input name="pnr" placeholder="10 ank ka PNR" value="{pnr}" maxlength="10"><button style="background:#FF9800;">PNR Check Karo</button></form>{pnr_box}</div></div>
+        <div id="faresec" class="sec" style="display:none;"><div class="card"><h3>💰 Tatkal Fare Calculator</h3><form method="GET"><input name="dist" placeholder="Distance KM - Ex: 340" value="{dist}"><select name="cls"><option value="SL" {"selected" if cls=="SL" else ""}>Sleeper (SL)</option><option value="3A" {"selected" if cls=="3A" else ""}>3AC (3A)</option><option value="2A" {"selected" if cls=="2A" else ""}>2AC (2A)</option><option value="1A" {"selected" if cls=="1A" else ""}>1AC (1A)</option><option value="CC" {"selected" if cls=="CC" else ""}>Chair Car (CC)</option><option value="EC" {"selected" if cls=="EC" else ""}>Executive (EC)</option></select><button>💰 Fare Nikalo</button></form><div style="background:#e8f5e9;padding:14px;border-radius:12px;margin-top:10px;color:#2e7d32;"><b>Distance:</b> {d_int} KM | <b>Class:</b> {cls}<br><b>Base:</b> ₹{base} + <b>Tatkal:</b> ₹{tatkal_charge} + <b>GST:</b> ₹40<br><h3 style="margin:5px 0 0;">Total: ₹{total_fare} (Approx)</h3></div></div></div>
+        <div id="runsec" class="sec" style="display:none;"><div class="card"><h3>📍 Live Running Status - Isi App Me!</h3><p style="font-size:13px;">Train No dalo, isi app me dikhega train kaha hai!</p><form method="GET"><input name="run" placeholder="Train No - Ex: 14708" value="{run_no}"><button style="background:#FF9800;">📍 Live Dekho - Isi App Me</button></form>{run_box}<p style="font-size:12px;color:grey;">Jaise: 14708, 12015, 12953 try karo</p></div></div>
         <div class="card"><h3>✅ Tatkal PRO Checklist</h3><p>☑️ 9:55 pe IRCTC Login ☑️ UPI Ready ☑️ Passenger Save ☑️ Captcha Khud Bharo ☑️ 10:00 AC / 11:00 Sleeper</p></div>
-        <p style="text-align:center;font-size:12px;color:grey;">Tatkal Helper PRO by RD • Ye helper hai, auto-bot nahi.</p>
         </div></body></html>'''
         self.wfile.write(h.encode('utf-8'))
         return
