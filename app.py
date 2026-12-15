@@ -117,8 +117,15 @@ class Tatkal(BaseHTTPRequestHandler):
             p_cards = "<p>No passenger yet.</p>"
         t_cards = ""
         show = [t for t in TRAINS if frm.lower() in t["from"].lower() and to.lower() in t["to"].lower()] if (frm or to) else TRAINS[:8]
+        # LIST FIX - Future date pe CHECK ON IRCTC
+        list_days_diff = (jdate_obj.date() - now.date()).days
         for t in show:
             st, st_bg, st_color, st_msg = seat_status(t["no"])
+            if list_days_diff > 0:
+                st = "❓ CHECK ON IRCTC"
+                st_bg = "#f1f3f4"
+                st_color = "#5f6368"
+                st_msg = "Real seat status IRCTC pe check karo."
             logo = train_logo(t["name"])
             t_cards += f'<div style="background:{"#2a2a2a" if dark else "white"};padding:14px;border-radius:14px;margin-bottom:10px;"><div style="display:flex;align-items:center;gap:10px;"><div style="background:#e8f0fe;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;">{logo}</div><div style="flex:1;"><b>{t["no"]} - {t["name"]}</b><br><span style="font-size:12px;color:grey;">📅 {jdate_show}</span></div><span style="background:#e8f5e9;color:#2e7d32;padding:4px 8px;border-radius:20px;font-size:11px;">● LIVE</span></div><div style="font-size:13px;margin-top:10px;">{t["from"]} <b>{t["dep"]}</b> ➡️ {t["to"]} <b>{t["arr"]}</b> | 📍 {t["dist"]} KM</div><div style="background:{st_bg};color:{st_color};padding:8px 10px;border-radius:10px;margin-top:8px;font-size:13px;"><b>{st}</b><br><span style="font-size:12px;">{st_msg}</span></div><div style="font-size:12px;color:grey;margin-top:4px;">AC Tatkal: 10:00 | Sleeper: 11:00</div><a href="/?run={t["no"]}&jdate={jdate}" style="background:linear-gradient(90deg,#1a73e8,#6a11cb);color:white;padding:11px 16px;border-radius:10px;text-decoration:none;display:block;text-align:center;margin-top:10px;font-size:14px;font-weight:bold;">📍 Live + Book ➡️</a></div>'
         if t_cards == "":
@@ -146,7 +153,6 @@ class Tatkal(BaseHTTPRequestHandler):
                 avg_speed = int(found["dist"] / total_hours) if total_hours > 0 else 0
                 st2, st2_bg, st2_color, st2_msg = seat_status(found["no"])
                 days_diff = (jdate_obj.date() - now.date()).days
-                # FIX - Future train pe Seat Status bhi Next ki tarah —, koi dawa nahi
                 if days_diff > 0:
                     st2 = ("❓ CHECK ON IRCTC", "#f1f3f4", "#5f6368", "Real seat status IRCTC pe check karo.")
                     st2_bg = "#f1f3f4"
