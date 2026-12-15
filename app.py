@@ -179,27 +179,20 @@ class Tatkal(BaseHTTPRequestHandler):
         home_style = "none" if run_no else "block"
         run_style = "block" if run_no else "none"
         pnr_style = "block" if pnr else "none"
-        # FOOTER - NAYA PART
-        footer = f'''
-        <div style="background:#1a1a2e;color:white;padding:25px 18px;border-radius:16px;margin-top:15px;">
-        <h2 style="text-align:center;margin:0;">🚄 Tatkal Helper PRO</h2>
-        <p style="text-align:center;font-size:13px;opacity:0.8;">Fast • Smart • Advance • By RD</p>
-        <hr style="border:1px solid #333;">
-        <h3>ℹ️ About Us</h3>
-        <p style="font-size:13px;line-height:1.6;">Tatkal Helper RD dwara banaya gaya hai — Tatkal booking ko fast aur easy banane ke liye. Ye ek helper tool hai, IRCTC ka official app nahi hai.</p>
-        <h3>📜 Rules / Terms</h3>
-        <p style="font-size:13px;line-height:1.7;">• Ye website sirf madad ke liye hai, ticket confirm karne ki guarantee nahi deta.<br>• Booking hamesha official IRCTC website se hi hoti hai.<br>• Apna PNR / Password kisi ke saath share na kare.<br>• Galat naam / age dalne par ticket cancel ho sakta hai.<br>• Tatkal Time: AC 10:00 AM, Sleeper 11:00 AM</p>
-        <h3>📞 Contact Us</h3>
-        <p style="font-size:13px;line-height:1.7;">• <b>Name:</b> (RD) Sinwar<br>• <b>Email:</b> <a href="mailto:rdsir9899@gmail.com" style="color:#4da3ff;">rdsir9899@gmail.com</a><br>• <b>Location:</b> Bikaner, Rajasthan</p>
-        <h3>🔒 Privacy Policy</h3>
-        <p style="font-size:13px;line-height:1.6;">Aapka data sirf aapke browser me save hota hai, hum usko bechte ya share nahi karte.</p>
-        <h3>⚠️ Disclaimer</h3>
-        <p style="font-size:13px;line-height:1.6;">Live Status, Speed, Fare sab Smart Estimate hai — exact jaankari ke liye IRCTC / NTES pe check kare.</p>
-        <h3>🔗 Quick Links</h3>
-        <p style="font-size:13px;"><a href="/" style="color:#4da3ff;text-decoration:none;">Home</a> | <a href="/?pnr=" style="color:#4da3ff;text-decoration:none;">PNR Status</a> | <a href="https://www.irctc.co.in" target="_blank" style="color:#4da3ff;text-decoration:none;">IRCTC Official</a> | <a href="https://enquiry.indianrail.gov.in/ntes/" target="_blank" style="color:#4da3ff;text-decoration:none;">NTES</a></p>
-        <hr style="border:1px solid #333;">
-        <p style="text-align:center;font-size:12px;opacity:0.7;">© 2026 Tatkal Helper PRO • Made by (RD) Sinwar • Bikaner, Rajasthan<br>Ye helper hai, auto-bot nahi.</p>
+        # GENUINE FOOTER - Badi website jaisa, neeche chipka hua
+        footer = '''
+        <footer style="background:#0f172a;color:#cbd5e1;margin:20px -14px -14px -14px;padding:28px 20px 18px 20px;">
+        <div style="max-width:620px;margin:auto;">
+        <div style="display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;">
+        <div style="flex:1;min-width:160px;"><b style="color:white;font-size:15px;">Tatkal Helper PRO</b><p style="font-size:12px;line-height:1.6;margin:8px 0 0 0;">Tatkal booking ko fast aur easy banane ke liye banaya gaya helper tool. Ye IRCTC ka official app nahi hai.</p></div>
+        <div style="flex:1;min-width:120px;"><b style="color:white;font-size:13px;">Quick Links</b><p style="font-size:12px;line-height:1.9;margin:8px 0 0 0;"><a href="/" style="color:#cbd5e1;text-decoration:none;">Home</a><br><a href="https://www.irctc.co.in" target="_blank" style="color:#cbd5e1;text-decoration:none;">IRCTC Official</a><br><a href="https://enquiry.indianrail.gov.in/ntes/" target="_blank" style="color:#cbd5e1;text-decoration:none;">NTES Live</a></p></div>
+        <div style="flex:1;min-width:160px;"><b style="color:white;font-size:13px;">Contact Us</b><p style="font-size:12px;line-height:1.9;margin:8px 0 0 0;">(RD) Sinwar<br><a href="mailto:rdsir9899@gmail.com" style="color:#60a5fa;text-decoration:none;">rdsir9899@gmail.com</a><br>Bikaner, Rajasthan</p></div>
         </div>
+        <hr style="border:0;border-top:1px solid #1e293b;margin:20px 0 12px 0;">
+        <p style="font-size:11px;line-height:1.6;color:#94a3b8;margin:0;">Rules: Ye website sirf madad ke liye hai, ticket confirm ki guarantee nahi deta. Booking hamesha IRCTC se hi hoti hai. Apna PNR / Password kisi se share na kare. Tatkal Time: AC 10:00 AM, Sleeper 11:00 AM. Live Status, Speed, Fare Smart Estimate hai — exact ke liye IRCTC / NTES pe check kare. Aapka data share nahi kiya jata.</p>
+        <p style="text-align:center;font-size:11px;color:#64748b;margin:14px 0 0 0;">© 2026 Tatkal Helper PRO • Made by (RD) Sinwar • All Rights Reserved</p>
+        </div>
+        </footer>
         '''
         h = f'''<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tatkal Helper PRO - RD</title>
         <style>body{{font-family:sans-serif;background:{bg};color:{tc};margin:0;padding:0;}} .wrap{{max-width:620px;margin:auto;padding:14px;}} .card{{background:{card_bg};padding:16px;border-radius:16px;margin-bottom:12px;box-shadow:0 4px 15px rgba(0,0,0,0.08);}} input,select{{padding:11px;width:95%;border-radius:10px;border:1px solid #ddd;margin-bottom:8px;font-size:14px;}} button{{background:linear-gradient(90deg,#1a73e8,#6a11cb);color:white;border:none;padding:11px 20px;border-radius:10px;font-weight:bold;}} .tab{{display:inline-block;padding:8px 14px;border-radius:20px;background:{card_bg};margin:3px;font-size:13px;cursor:pointer;}}</style>
@@ -218,8 +211,9 @@ class Tatkal(BaseHTTPRequestHandler):
         <div id="faresec" class="sec" style="display:none;"><div class="card"><h3>💰 Tatkal Fare Calculator</h3><form method="GET"><input name="dist" placeholder="Distance KM - Ex: 340" value="{dist}"><select name="cls"><option value="SL" {"selected" if cls=="SL" else ""}>Sleeper (SL)</option><option value="3A" {"selected" if cls=="3A" else ""}>3AC (3A)</option><option value="2A" {"selected" if cls=="2A" else ""}>2AC (2A)</option><option value="1A" {"selected" if cls=="1A" else ""}>1AC (1A)</option><option value="CC" {"selected" if cls=="CC" else ""}>Chair Car (CC)</option><option value="EC" {"selected" if cls=="EC" else ""}>Executive (EC)</option></select><button>💰 Fare Nikalo</button></form><div style="background:#e8f5e9;padding:14px;border-radius:12px;margin-top:10px;color:#2e7d32;"><b>Distance:</b> {d_int} KM | <b>Class:</b> {cls}<br><b>Base:</b> ₹{base} + <b>Tatkal:</b> ₹{tatkal_charge} + <b>GST:</b> ₹40<br><h3 style="margin:5px 0 0;">Total: ₹{total_fare} (Approx)</h3></div></div></div>
         <div id="runsec" class="sec" style="display:{run_style};"><div class="card"><h3>📍 Live Running Status - Isi App Me!</h3><p style="font-size:13px;">Train No dalo, isi app me dikhega train kaha hai!</p><form method="GET"><input name="run" placeholder="Train No - Ex: 14708" value="{run_no}"><button style="background:#FF9800;">📍 Live Dekho - Isi App Me</button></form>{run_box}<p style="font-size:12px;color:grey;">Jaise: 14708, 12015, 12953 try karo</p></div></div>
         <div class="card"><h3>✅ Tatkal PRO Checklist</h3><p>☑️ 9:55 pe IRCTC Login ☑️ UPI Ready ☑️ Passenger Save ☑️ Captcha Khud Bharo ☑️ 10:00 AC / 11:00 Sleeper</p></div>
+        </div>
         {footer}
-        </div></body></html>'''
+        </body></html>'''
         self.wfile.write(h.encode('utf-8'))
         return
     def do_POST(self):
