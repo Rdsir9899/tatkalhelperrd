@@ -145,21 +145,18 @@ class Tatkal(BaseHTTPRequestHandler):
                 total_hours = total_travel / 60
                 avg_speed = int(found["dist"] / total_hours) if total_hours > 0 else 0
                 st2, st2_bg, st2_color, st2_msg = seat_status(found["no"])
-                # DATE FIX - Journey Date ko check karo
                 days_diff = (jdate_obj.date() - now.date()).days
                 if days_diff > 0:
-                    # Kal / Future ki train - Abhi chali nahi
                     status = f"🕐 NOT STARTED YET • Departs {found['dep']} on {jdate_show} from {found['from']} • Starts in {days_diff} day(s)"
                     pct = 0
-                    cur_station = found["from"] + " (Source)"
-                    nxt = found["stops"][1] if len(found["stops"])>1 else found["to"]
+                    cur_station = "—"
+                    nxt = f"{found['from']} (Departure)"
                     cur_speed = 0
                     km_done = 0
                     km_left = found["dist"]
                     speed_txt = "0 km/h"
                     speed_label = "Parked"
                 elif days_diff < 0:
-                    # Peechli date ki train - Pahuch gayi
                     status = f"✅ TRIP COMPLETED • Was on {jdate_show}"
                     pct = 100
                     cur_station = found["to"] + " (Destination)"
@@ -170,7 +167,6 @@ class Tatkal(BaseHTTPRequestHandler):
                     speed_txt = "0 km/h"
                     speed_label = "Arrived"
                 else:
-                    # Aaj ki train - Normal Live Logic
                     cur_m = now_min
                     if cur_m < dep_m and dep_m - cur_m < 720:
                         cur_m = cur_m
@@ -180,8 +176,8 @@ class Tatkal(BaseHTTPRequestHandler):
                     if elapsed < 0:
                         status = f"🕐 NOT STARTED YET • Departs {found['dep']} from {found['from']} • Starts in {(-elapsed)} min"
                         pct = 0
-                        cur_station = found["from"] + " (Source)"
-                        nxt = found["stops"][1] if len(found["stops"])>1 else found["to"]
+                        cur_station = "—"
+                        nxt = f"{found['from']} (Departure)"
                         cur_speed = 0
                         km_done = 0
                         km_left = found["dist"]
